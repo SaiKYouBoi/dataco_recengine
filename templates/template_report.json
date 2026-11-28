@@ -1,0 +1,248 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "workspaces_mlw_forecast_dev_ne3_name": {
+            "defaultValue": "mlw-forecast-dev-ne3",
+            "type": "String"
+        },
+        "storageAccounts_mlwforecastdev3586203199_externalid": {
+            "defaultValue": "/subscriptions/59b3f2eb-caba-469e-afca-cde678d49c24/resourceGroups/elgrach-ilias/providers/Microsoft.Storage/storageAccounts/mlwforecastdev3586203199",
+            "type": "String"
+        },
+        "vaults_mlwforecastdev8091164553_externalid": {
+            "defaultValue": "/subscriptions/59b3f2eb-caba-469e-afca-cde678d49c24/resourceGroups/elgrach-ilias/providers/Microsoft.Keyvault/vaults/mlwforecastdev8091164553",
+            "type": "String"
+        },
+        "components_mlwforecastdev0862323892_externalid": {
+            "defaultValue": "/subscriptions/59b3f2eb-caba-469e-afca-cde678d49c24/resourceGroups/elgrach-ilias/providers/Microsoft.insights/components/mlwforecastdev0862323892",
+            "type": "String"
+        },
+        "registries_23bb2517dd964850a18e408fc97f1872_externalid": {
+            "defaultValue": "/subscriptions/59b3f2eb-caba-469e-afca-cde678d49c24/resourceGroups/elgrach-ilias/providers/Microsoft.ContainerRegistry/registries/23bb2517dd964850a18e408fc97f1872",
+            "type": "String"
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[parameters('workspaces_mlw_forecast_dev_ne3_name')]",
+            "location": "northeurope",
+            "sku": {
+                "name": "Basic",
+                "tier": "Basic"
+            },
+            "kind": "Default",
+            "identity": {
+                "type": "SystemAssigned"
+            },
+            "properties": {
+                "friendlyName": "[parameters('workspaces_mlw_forecast_dev_ne3_name')]",
+                "storageAccount": "[parameters('storageAccounts_mlwforecastdev3586203199_externalid')]",
+                "keyVault": "[parameters('vaults_mlwforecastdev8091164553_externalid')]",
+                "applicationInsights": "[parameters('components_mlwforecastdev0862323892_externalid')]",
+                "hbiWorkspace": false,
+                "managedNetwork": {
+                    "isolationMode": "Disabled",
+                    "enableNetworkMonitor": false,
+                    "managedNetworkKind": "V1"
+                },
+                "allowRoleAssignmentOnRG": true,
+                "v1LegacyMode": false,
+                "containerRegistry": "[parameters('registries_23bb2517dd964850a18e408fc97f1872_externalid')]",
+                "publicNetworkAccess": "Enabled",
+                "ipAllowlist": [],
+                "networkAcls": {
+                    "defaultAction": "Allow",
+                    "ipRules": []
+                },
+                "discoveryUrl": "https://northeurope.api.azureml.ms/discovery",
+                "EnableSoftwareBillOfMaterials": false,
+                "enableDataIsolation": false,
+                "systemDatastoresAuthMode": "accesskey",
+                "enableServiceSideCMKEncryption": false,
+                "provisionNetworkNow": false
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/computes",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/cpu-forecast')]",
+            "location": "northeurope",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "createdOn": "2026-11-27T15:02:52.2741228+00:00",
+                "modifiedOn": "2026-11-27T15:03:04.573083+00:00",
+                "disableLocalAuth": true,
+                "computeType": "AmlCompute",
+                "computeLocation": "westeurope",
+                "provisioningState": "Succeeded",
+                "provisioningWarnings": {},
+                "isAttachedCompute": false,
+                "properties": {
+                    "vmSize": "Standard_DS11_v2",
+                    "vmPriority": "Dedicated",
+                    "scaleSettings": {
+                        "maxNodeCount": 1,
+                        "minNodeCount": 0,
+                        "nodeIdleTimeBeforeScaleDown": "PT2M"
+                    },
+                    "subnet": null,
+                    "currentNodeCount": 0,
+                    "targetNodeCount": 0,
+                    "nodeStateCounts": {
+                        "preparingNodeCount": 0,
+                        "runningNodeCount": 0,
+                        "idleNodeCount": 0,
+                        "unusableNodeCount": 0,
+                        "leavingNodeCount": 0,
+                        "preemptedNodeCount": 0
+                    },
+                    "allocationState": "Steady",
+                    "allocationStateTransitionTime": "2026-11-27T16:54:30.87+00:00",
+                    "errors": null,
+                    "remoteLoginPortPublicAccess": "Disabled",
+                    "osType": "Linux",
+                    "virtualMachineImage": null,
+                    "isolatedNetwork": false,
+                    "enableBatchPrivateLink": false,
+                    "propertyBag": {}
+                }
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/datastores",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/azureml_globaldatasets')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "isDefault": false,
+                "credentials": {
+                    "credentialsType": "Sas"
+                },
+                "datastoreType": "AzureBlob",
+                "accountName": "mmstoragenortheurope",
+                "containerName": "globaldatasets",
+                "endpoint": "core.windows.net",
+                "protocol": "https",
+                "serviceDataAccessAuthIdentity": "None"
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/datastores",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/forecast_lake')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "isDefault": false,
+                "credentials": {
+                    "credentialsType": "AccountKey"
+                },
+                "subscriptionId": "59b3f2eb-caba-469e-afca-cde678d49c24",
+                "resourceGroup": "elgrach-ilias",
+                "datastoreType": "AzureBlob",
+                "accountName": "stforecastdev",
+                "containerName": "forecasting",
+                "endpoint": "core.windows.net",
+                "protocol": "https",
+                "serviceDataAccessAuthIdentity": "None"
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/datastores",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/workspaceartifactstore')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "isDefault": false,
+                "credentials": {
+                    "credentialsType": "AccountKey"
+                },
+                "subscriptionId": "59b3f2eb-caba-469e-afca-cde678d49c24",
+                "resourceGroup": "elgrach-ilias",
+                "datastoreType": "AzureBlob",
+                "accountName": "mlwforecastdev3586203199",
+                "containerName": "azureml",
+                "endpoint": "core.windows.net",
+                "protocol": "https",
+                "serviceDataAccessAuthIdentity": "None"
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/datastores",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/workspaceblobstore')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "isDefault": true,
+                "credentials": {
+                    "credentialsType": "AccountKey"
+                },
+                "subscriptionId": "59b3f2eb-caba-469e-afca-cde678d49c24",
+                "resourceGroup": "elgrach-ilias",
+                "datastoreType": "AzureBlob",
+                "accountName": "mlwforecastdev3586203199",
+                "containerName": "azureml-blobstore-23bb2517-dd96-4850-a18e-408fc97f1872",
+                "endpoint": "core.windows.net",
+                "protocol": "https",
+                "serviceDataAccessAuthIdentity": "WorkspaceSystemAssignedIdentity"
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/datastores",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/workspacefilestore')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "isDefault": false,
+                "credentials": {
+                    "credentialsType": "AccountKey"
+                },
+                "subscriptionId": "59b3f2eb-caba-469e-afca-cde678d49c24",
+                "resourceGroup": "elgrach-ilias",
+                "datastoreType": "AzureFile",
+                "accountName": "mlwforecastdev3586203199",
+                "fileShareName": "azureml-filestore-23bb2517-dd96-4850-a18e-408fc97f1872",
+                "endpoint": "core.windows.net",
+                "protocol": "https",
+                "serviceDataAccessAuthIdentity": "None"
+            }
+        },
+        {
+            "type": "Microsoft.MachineLearningServices/workspaces/datastores",
+            "apiVersion": "2026-05-15-preview",
+            "name": "[concat(parameters('workspaces_mlw_forecast_dev_ne3_name'), '/workspaceworkingdirectory')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaces_mlw_forecast_dev_ne3_name'))]"
+            ],
+            "properties": {
+                "isDefault": false,
+                "credentials": {
+                    "credentialsType": "AccountKey"
+                },
+                "subscriptionId": "59b3f2eb-caba-469e-afca-cde678d49c24",
+                "resourceGroup": "elgrach-ilias",
+                "datastoreType": "AzureFile",
+                "accountName": "mlwforecastdev3586203199",
+                "fileShareName": "code-391ff5ac-6576-460f-ba4d-7e03433c68b6",
+                "endpoint": "core.windows.net",
+                "protocol": "https",
+                "serviceDataAccessAuthIdentity": "None"
+            }
+        }
+    ]
+}
